@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To'qimochilik & Custom Design</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --text-dark: #4a3f3f;
+            --accent-pink: #e4b1ab;
+            --accent-sage: #cbd5c0;
+            --accent-gold: #d4a373;
+            --soft-white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            /* Глубокий темный фон для всей страницы, чтобы светлые слайды "светились" */
+            background-color: #edd0d0;
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 150px;
+            padding: 100px 0;
+            overflow-x: hidden;
+        }
+
+        /* --- АНИМАЦИЯ ЦВЕТОВ (ПОВЕРХ ВСЕГО) --- */
+        .flower-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+            /* Цветы летают над слайдами */
+        }
+
+        .petal {
+            position: absolute;
+            background-color: var(--accent-pink);
+            opacity: 0.5;
+            border-radius: 150% 0 150% 0;
+            filter: blur(1px);
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                left: var(--start-x);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.7;
+            }
+
+            90% {
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: translateY(110vh) rotate(720deg);
+                left: var(--end-x);
+                opacity: 0;
+            }
+        }
+
+        /* --- СТИЛИ СЛАЙДОВ (РАЗНЫЕ ЦВЕТА) --- */
+        .slide {
+            width: 1100px;
+            min-height: 650px;
+            border-radius: 60px;
+            padding: 80px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.3);
+            transition: transform 0.5s ease;
+            overflow: hidden;
+        }
+
+        /* Чередование цветов фона для слайдов */
+        .slide:nth-child(even) {
+            background-color: #fdf6f6;
+        }
+
+        /* Нежно-розовый */
+        .slide:nth-child(odd) {
+            background-color: #f6f8f1;
+        }
+
+        /* Нежно-зеленый */
+        .slide:nth-child(3n) {
+            background-color: #ffffff;
+        }
+
+        /* Чисто белый */
+
+        /* Последний слайд - особенный */
+        .slide.final-slide {
+            background: linear-gradient(135deg, var(--accent-pink), #fbfbfb);
+            color: white;
+        }
+
+        /* Декоративный цветок в углу каждого слайда */
+        .slide::before {
+            content: "🌸";
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            font-size: 150px;
+            opacity: 0.05;
+            transform: rotate(-15deg);
+        }
+
+        .title-big {
+            font-family: 'Playfair Display', serif;
+            font-size: 85px;
+            line-height: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .title-big span {
+            color: var(--accent-gold);
+            font-style: italic;
+        }
+
+        .title {
+            font-family: 'Playfair Display', serif;
+            font-size: 50px;
+            margin-bottom: 40px;
+            color: var(--text-dark);
+            display: inline-block;
+            border-bottom: 2px dashed var(--accent-pink);
+        }
+
+        /* --- КАРТОЧКИ --- */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 35px;
+            position: relative;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            background: white;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Анимация иголки при наведении на карточку */
+        .card:hover::after {
+            content: "🪡";
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            animation: sew 1s infinite alternate ease-in-out;
+        }
+
+        @keyframes sew {
+            from {
+                transform: translateY(0) rotate(-10deg);
+            }
+
+            to {
+                transform: translateY(15px) rotate(10deg);
+            }
+        }
+
+        /* --- ГРАФИКА --- */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .image-box {
+            width: 100%;
+            height: 480px;
+            border-radius: 40px;
+            overflow: hidden;
+            border: 12px solid white;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.1);
+        }
+
+        .image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s;
+        }
+
+        .image-box:hover img {
+            transform: scale(1.1);
+        }
+
+        .step-num {
+            position: absolute;
+            top: 40px;
+            right: 60px;
+            font-size: 120px;
+            font-family: 'Playfair Display';
+            color: var(--accent-pink);
+            opacity: 0.2;
+        }
+
+        p {
+            font-size: 20px;
+            line-height: 1.6;
+            color: #5a4a4a;
+        }
+
+        b {
+            color: var(--accent-gold);
+        }
+
+        .final-slide h1,
+        .final-slide p {
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="flower-container" id="flowers"></div>
+
+    <div class="slide">
+        <div class="grid">
+            <div>
+                <h1 class="title-big">TO‘QIMOQ<br>CHILIK<br><span>Custom Design</span></h1>
+                <p style="margin-top: 30px;">Mening sevimli mashg‘ulotim — oddiy kiyimlarni noyob narsaga aylantirish.
+                </p>
+            </div>
+            <div class="image-box">
+                <img src="./image-removebg-preview (1).png"
+                    alt="Hero">
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <h2 class="title">Nima uchun to‘qimochilik?</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>O‘ziga xoslik</h3>
+                <p>Har bir ish takrorlanmas va yagona.</p>
+            </div>
+            <div class="card">
+                <h3>Ijodiylik</h3>
+                <p>O‘zingizning dizaynlaringizni yaratishingiz mumkin.</p>
+            </div>
+            <div class="card">
+                <h3>Rohatlanish</h3>
+                <p>Jarayon diqqatni jamlash va dam olishga yordam beradi.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <h2 class="title">Ish uchun kerakli narsalar</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>Igna va iplar</h3>
+                <p>Muliné — rang-barang, chidamli va yuvishga mos iplar.</p>
+            </div>
+            <div class="card">
+                <h3>Paellar (Gargush)</h3>
+                <p>Mato tekis va siqilmasligi uchun maxsus aylana.</p>
+            </div>
+            <div class="card">
+                <h3>Marker</h3>
+                <p>Suv yoki issiqlik ta’sirida yo‘qoladigan maxsus marker.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="step-num">01</div>
+        <h2 class="title">Dizayn va eskiz</h2>
+        <div class="grid">
+            <div>
+                <p>Avvalo g‘oya tanlanadi yoki o‘z eskizingiz chiziladi.</p>
+                <p>Rasm marker yoki kanva orqali matoga tushiriladi.</p>
+            </div>
+            <div class="image-box">
+                <img src="https://www.gentlepk.com/wp-content/uploads/2025/01/a-vibrant-embroidered-floral-pattern-on-a-linen-fa-1.jpg"
+                    alt="Step 1">
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="step-num">02</div>
+        <h2 class="title">To‘qish jarayoni</h2>
+        <div class="grid">
+            <div class="image-box">
+                <img src="https://multifoto.ru/upload/medialibrary/218/n7ard849xl0xjy85htoqztor7t5mkwop.jpg"
+                    alt="Step 2">
+            </div>
+            <div>
+                <p>Har bir yuqori tikuv bir yo‘nalishda bo‘lishi kerak.</p>
+                <p>Shunda ish tartibli va go‘zal ko‘rinadi. Kiyimda suvda eriydigan kanva ishlatiladi.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <h2 class="title">Krossik yoki silliq tikuv?</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Krossik (Крестик)</h3>
+                <p>To‘g‘ri shakllar, piksel-artga o‘xshaydi. Geometrik aniqlikni xush ko'ruvchilar uchun.</p>
+            </div>
+            <div class="card">
+                <h3>Silliq tikuv (Гладь)</h3>
+                <p>Ranglar yumshoq o‘tishi va erkin dizayn. Xuddi matoga rasm chizgandek ko'rinadi.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <h2 class="title">Mening maslahatlarim</h2>
+        <div class="cards" style="grid-template-columns: 1fr 1fr;">
+            <div class="card">
+                <h3>✨ Kichikdan boshlang</h3>
+                <p>Dastlab kichik hajmdagi rasmlardan boshlash mahoratni oshiradi.</p>
+            </div>
+            <div class="card">
+                <h3>🧵 Tugunsiz ish</h3>
+                <p>Orqa tomonda tugun qilmaslikka harakat qiling, bu sifat belgisidir.</p>
+            </div>
+            <div class="card">
+                <h3>🧺 Yuvish</h3>
+                <p>Yangi kiyimni to'qishdan oldin yuvib oling, shunda mato o'tirmaydi.</p>
+            </div>
+            <div class="card">
+                <h3>⏳ Sabr</h3>
+                <p>Shoshilmang, sabr va aniqlik eng chiroyli natijani beradi.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <h2 class="title">Qiyinchiliklar</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>Iplar</h3>
+                <p>Ba’zida iplar chigallashib ketishi mumkin.</p>
+            </div>
+            <div class="card">
+                <h3>Xatolar</h3>
+                <p>Xatolarni tuzatish uchun ba'zan hammasini qaytadan boshlash kerak.</p>
+            </div>
+            <div class="card">
+                <h3>Vaqt</h3>
+                <p>Katta loyihalar juda ko'p vaqt va diqqatni talab qiladi.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <h2 class="title">Natija va parvarish</h2>
+        <div class="grid">
+            <div class="image-box">
+                <img src="https://mybobbin.ru/storage/tiny/image6.png" alt="Result">
+            </div>
+            <div>
+                <p>Ish tugagach, matoni orqa tomondan dazmollayman.</p>
+                <p>Buyumni faqat <b>delikat rejimda</b> yuvish tavsiya etiladi, shunda tikuvlar buzilmaydi.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide final-slide">
+        <h1 class="title-big">RAHMAT!</h1>
+        <p style="color: white; margin-top: 20px;">Savollaringiz bo‘lsa, mamnuniyat bilan javob beraman ✨</p>
+    </div>
+
+    <script>
+        // Скрипт для генерации падающих лепестков
+        const container = document.getElementById('flowers');
+        const petalCount = 20;
+
+        for (let i = 0; i < petalCount; i++) {
+            const petal = document.createElement('div');
+            petal.className = 'petal';
+
+            // Рандомные параметры
+            const size = Math.random() * 15 + 10 + 'px';
+            const startX = Math.random() * 100 + 'vw';
+            const endX = (Math.random() * 100 - 20) + 'vw';
+            const duration = Math.random() * 10 + 7 + 's';
+            const delay = Math.random() * 10 + 's';
+
+            petal.style.width = size;
+            petal.style.height = size;
+            petal.style.setProperty('--start-x', startX);
+            petal.style.setProperty('--end-x', endX);
+            petal.style.animationDuration = duration;
+            petal.style.animationDelay = delay;
+
+            container.appendChild(petal);
+        }
+    </script>
+</body>
+
+</html>
